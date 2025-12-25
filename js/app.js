@@ -39,6 +39,10 @@
       return;
     }
 
+    if (typeof DnD !== "undefined" && typeof DnD.init === "function") {
+      DnD.init(renderBoard);
+    }
+
     board.addEventListener("click", function (event) {
       const target = event.target;
       if (!(target instanceof HTMLElement)) {

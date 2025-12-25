@@ -99,6 +99,15 @@ body {
   word-break: break-word;
 }
 
+.task-card.dragging {
+  opacity: 0.5;
+}
+
+.column-tasks.drag-over {
+  background-color: rgba(0, 82, 204, 0.1);
+  border-radius: var(--border-radius);
+}
+
 .task-content {
   margin: 0;
   flex: 1;

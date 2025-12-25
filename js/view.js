@@ -3,6 +3,7 @@ const View = (function () {
     const card = document.createElement("div");
     card.className = "task-card";
     card.dataset.taskId = task.id;
+    card.draggable = true;
 
     const content = document.createElement("p");
     content.className = "task-content";
@@ -13,6 +14,7 @@ const View = (function () {
     deleteButton.className = "delete-btn";
     deleteButton.setAttribute("aria-label", "タスクを削除");
     deleteButton.textContent = "×";
+    deleteButton.draggable = false;
 
     card.appendChild(content);
     card.appendChild(deleteButton);

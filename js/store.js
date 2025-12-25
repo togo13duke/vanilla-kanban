@@ -106,11 +106,67 @@ const Store = (function () {
     return true;
   }
 
+  function moveTask(taskId, fromColumnId, toColumnId, newIndex) {
+    if (!taskId || !fromColumnId || !toColumnId) {
+      return false;
+    }
+
+    if (typeof newIndex !== "number" || Number.isNaN(newIndex)) {
+      return false;
+    }
+
+    const fromColumn = columns.find(function (item) {
+      return item.id === fromColumnId;
+    });
+
+    if (!fromColumn) {
+      return false;
+    }
+
+    const taskIndex = fromColumn.tasks.findIndex(function (task) {
+      return task.id === taskId;
+    });
+
+    if (taskIndex === -1) {
+      return false;
+    }
+
+    const toColumn = columns.find(function (item) {
+      return item.id === toColumnId;
+    });
+
+    if (!toColumn) {
+      return false;
+    }
+
+    let insertionIndex = newIndex;
+    if (insertionIndex < 0) {
+      insertionIndex = 0;
+    }
+    if (insertionIndex > toColumn.tasks.length) {
+      insertionIndex = toColumn.tasks.length;
+    }
+
+    if (fromColumnId === toColumnId && insertionIndex === taskIndex) {
+      return false;
+    }
+
+    const movedTask = fromColumn.tasks.splice(taskIndex, 1)[0];
+    if (!movedTask) {
+      return false;
+    }
+
+    toColumn.tasks.splice(insertionIndex, 0, movedTask);
+    _save();
+    return true;
+  }
+
   _load();
 
   return {
     getColumns: getColumns,
     addTask: addTask,
     deleteTask: deleteTask,
+    moveTask: moveTask,
   };
 })();

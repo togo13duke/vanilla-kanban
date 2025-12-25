@@ -26,9 +26,9 @@
 
 **Purpose**: DnD機能実装のための基盤準備
 
-- [ ] T001 Store.moveTask()関数を追加する in js/store.js
-- [ ] T002 [P] タスクカードにdraggable属性を追加する in js/view.js
-- [ ] T003 [P] DnD用CSSクラス(.dragging, .drag-over)を追加する in style.css
+- [X] T001 Store.moveTask()関数を追加する in js/store.js
+- [X] T002 [P] タスクカードにdraggable属性を追加する in js/view.js
+- [X] T003 [P] DnD用CSSクラス(.dragging, .drag-over)を追加する in style.css
 
 ---
 
@@ -38,9 +38,9 @@
 
 **⚠️ CRITICAL**: User Story実装前にこのフェーズを完了する必要がある
 
-- [ ] T004 DnDモジュールの基本構造を作成する in js/dnd.js
-- [ ] T005 index.htmlにdnd.jsのscriptタグを追加する in index.html
-- [ ] T006 app.jsにDnD.init()呼び出しを追加する in js/app.js
+- [X] T004 DnDモジュールの基本構造を作成する in js/dnd.js
+- [X] T005 index.htmlにdnd.jsのscriptタグを追加する in index.html
+- [X] T006 app.jsにDnD.init()呼び出しを追加する in js/app.js
 
 **Checkpoint**: DnDモジュールが読み込まれ、初期化が呼び出される状態
 
@@ -57,11 +57,11 @@
 
 ### Implementation for User Story 1
 
-- [ ] T007 [US1] dragstartイベントハンドラを実装する in js/dnd.js
-- [ ] T008 [US1] dragoverイベントハンドラを実装する（ドロップ許可） in js/dnd.js
-- [ ] T009 [US1] dropイベントハンドラを実装する（カラム末尾に追加） in js/dnd.js
-- [ ] T010 [US1] dragendイベントハンドラを実装する in js/dnd.js
-- [ ] T011 [US1] イベントリスナーをボード要素に登録する in js/dnd.js
+- [X] T007 [US1] dragstartイベントハンドラを実装する in js/dnd.js
+- [X] T008 [US1] dragoverイベントハンドラを実装する（ドロップ許可） in js/dnd.js
+- [X] T009 [US1] dropイベントハンドラを実装する（カラム末尾に追加） in js/dnd.js
+- [X] T010 [US1] dragendイベントハンドラを実装する in js/dnd.js
+- [X] T011 [US1] イベントリスナーをボード要素に登録する in js/dnd.js
 
 **Checkpoint**: タスクを別のカラムにドラッグ＆ドロップで移動できる（末尾に追加）
 
@@ -78,10 +78,10 @@
 
 ### Implementation for User Story 2
 
-- [ ] T012 [US2] ドロップ位置計算関数(getDropIndex)を実装する in js/dnd.js
-- [ ] T013 [US2] dropイベントハンドラを拡張して正確な位置に挿入する in js/dnd.js
-- [ ] T014 [US2] 同一カラム内での順序変更ロジックを実装する in js/dnd.js
-- [ ] T015 [US2] 同じ位置へのドロップ時は何もしない最適化を追加する in js/dnd.js
+- [X] T012 [US2] ドロップ位置計算関数(getDropIndex)を実装する in js/dnd.js
+- [X] T013 [US2] dropイベントハンドラを拡張して正確な位置に挿入する in js/dnd.js
+- [X] T014 [US2] 同一カラム内での順序変更ロジックを実装する in js/dnd.js
+- [X] T015 [US2] 同じ位置へのドロップ時は何もしない最適化を追加する in js/dnd.js
 
 **Checkpoint**: タスクを任意の位置に正確にドロップできる
 
@@ -98,11 +98,11 @@
 
 ### Implementation for User Story 3
 
-- [ ] T016 [US3] dragstart時に.draggingクラスを付与する in js/dnd.js
-- [ ] T017 [US3] dragend時に.draggingクラスを削除する in js/dnd.js
-- [ ] T018 [US3] dragenter時に.drag-overクラスを付与する in js/dnd.js
-- [ ] T019 [US3] dragleave時に.drag-overクラスを削除する in js/dnd.js
-- [ ] T020 [US3] drop時に.drag-overクラスを削除する in js/dnd.js
+- [X] T016 [US3] dragstart時に.draggingクラスを付与する in js/dnd.js
+- [X] T017 [US3] dragend時に.draggingクラスを削除する in js/dnd.js
+- [X] T018 [US3] dragenter時に.drag-overクラスを付与する in js/dnd.js
+- [X] T019 [US3] dragleave時に.drag-overクラスを削除する in js/dnd.js
+- [X] T020 [US3] drop時に.drag-overクラスを削除する in js/dnd.js
 
 **Checkpoint**: ドラッグ中に視覚的フィードバックが表示される
 
@@ -112,10 +112,10 @@
 
 **Purpose**: エッジケース対応と最終確認
 
-- [ ] T021 空のカラムへのドロップが正常に動作することを確認・修正する in js/dnd.js
-- [ ] T022 削除ボタンのdraggable="false"設定を追加する in js/view.js
-- [ ] T023 ブラウザフォーカス喪失時の状態リセット処理を確認する in js/dnd.js
-- [ ] T024 quickstart.mdの手動テストチェックリストを実行して動作確認する
+- [X] T021 空のカラムへのドロップが正常に動作することを確認・修正する in js/dnd.js
+- [X] T022 削除ボタンのdraggable="false"設定を追加する in js/view.js
+- [X] T023 ブラウザフォーカス喪失時の状態リセット処理を確認する in js/dnd.js
+- [X] T024 quickstart.mdの手動テストチェックリストを実行して動作確認する
 
 ---
 

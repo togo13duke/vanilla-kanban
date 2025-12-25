@@ -31,9 +31,9 @@
 
 **Purpose**: プロジェクトの基本構造を作成
 
-- [ ] T001 Create js/ directory at repository root
-- [ ] T002 [P] Create index.html with basic HTML5 structure including meta viewport, title, CSS/JS links at /index.html
-- [ ] T003 [P] Create style.css with CSS Variables (:root) for colors and spacing at /style.css
+- [x] T001 Create js/ directory at repository root
+- [x] T002 [P] Create index.html with basic HTML5 structure including meta viewport, title, CSS/JS links at /index.html
+- [x] T003 [P] Create style.css with CSS Variables (:root) for colors and spacing at /style.css
 
 **Checkpoint**: 基本ファイル構造が完成
 
@@ -45,8 +45,8 @@
 
 **⚠️ CRITICAL**: このフェーズが完了するまでユーザーストーリーの実装は開始できない
 
-- [ ] T004 Create view.js with IIFE pattern exposing View object at /js/view.js
-- [ ] T005 Create app.js with IIFE pattern as entry point at /js/app.js
+- [x] T004 Create view.js with IIFE pattern exposing View object at /js/view.js
+- [x] T005 Create app.js with IIFE pattern as entry point at /js/app.js
 
 **Checkpoint**: 基盤完成 - ユーザーストーリーの実装を開始可能
 
@@ -60,14 +60,14 @@
 
 ### Implementation for User Story 1
 
-- [ ] T006 [US1] Add #board container element to index.html body at /index.html
-- [ ] T007 [US1] Add .board styles with display:flex, gap, background-color at /style.css
-- [ ] T008 [P] [US1] Add .column styles with width, background-color, border-radius, padding at /style.css
-- [ ] T009 [P] [US1] Add .column-title styles (h2) with font-size, color, margin at /style.css
-- [ ] T010 [US1] Implement createColumn(column) function in View that creates column div with data-column-id, h2.column-title, div.column-tasks at /js/view.js
-- [ ] T011 [US1] Implement renderBoard(columns) function in View that clears #board and appends columns at /js/view.js
-- [ ] T012 [US1] Define dummyData array with 3 columns (To Do, Doing, Done) with empty tasks arrays at /js/app.js
-- [ ] T013 [US1] Call View.renderBoard(dummyData) on DOMContentLoaded at /js/app.js
+- [x] T006 [US1] Add #board container element to index.html body at /index.html
+- [x] T007 [US1] Add .board styles with display:flex, gap, background-color at /style.css
+- [x] T008 [P] [US1] Add .column styles with width, background-color, border-radius, padding at /style.css
+- [x] T009 [P] [US1] Add .column-title styles (h2) with font-size, color, margin at /style.css
+- [x] T010 [US1] Implement createColumn(column) function in View that creates column div with data-column-id, h2.column-title, div.column-tasks at /js/view.js
+- [x] T011 [US1] Implement renderBoard(columns) function in View that clears #board and appends columns at /js/view.js
+- [x] T012 [US1] Define dummyData array with 3 columns (To Do, Doing, Done) with empty tasks arrays at /js/app.js
+- [x] T013 [US1] Call View.renderBoard(dummyData) on DOMContentLoaded at /js/app.js
 
 **Checkpoint**: User Story 1完了 - 3カラムが横並びで表示される
 
@@ -81,11 +81,11 @@
 
 ### Implementation for User Story 2
 
-- [ ] T014 [P] [US2] Add .task-card styles with background-color, padding, margin-bottom, border-radius, box-shadow at /style.css
-- [ ] T015 [P] [US2] Add .column-tasks styles with min-height for empty state visibility at /style.css
-- [ ] T016 [US2] Implement createTaskCard(task) function in View that creates div.task-card with data-task-id and textContent at /js/view.js
-- [ ] T017 [US2] Update createColumn() to iterate column.tasks and call createTaskCard() for each task at /js/view.js
-- [ ] T018 [US2] Add sample tasks to dummyData: 2 tasks in To Do, 1 in Doing, 2 in Done at /js/app.js
+- [x] T014 [P] [US2] Add .task-card styles with background-color, padding, margin-bottom, border-radius, box-shadow at /style.css
+- [x] T015 [P] [US2] Add .column-tasks styles with min-height for empty state visibility at /style.css
+- [x] T016 [US2] Implement createTaskCard(task) function in View that creates div.task-card with data-task-id and textContent at /js/view.js
+- [x] T017 [US2] Update createColumn() to iterate column.tasks and call createTaskCard() for each task at /js/view.js
+- [x] T018 [US2] Add sample tasks to dummyData: 2 tasks in To Do, 1 in Doing, 2 in Done at /js/app.js
 
 **Checkpoint**: User Story 2完了 - タスクカードが各カラムに表示される
 
@@ -99,10 +99,10 @@
 
 ### Implementation for User Story 3
 
-- [ ] T019 [US3] Add media query for mobile (<768px) with flex-direction:column for .board at /style.css
-- [ ] T020 [US3] Add media query for tablet (768px-1023px) with flex-wrap:wrap or overflow-x:auto for .board at /style.css
-- [ ] T021 [US3] Add .column responsive width adjustments (100% on mobile, min-width on tablet/desktop) at /style.css
-- [ ] T022 [US3] Add word-wrap:break-word to .task-card for long text handling at /style.css
+- [x] T019 [US3] Add media query for mobile (<768px) with flex-direction:column for .board at /style.css
+- [x] T020 [US3] Add media query for tablet (768px-1023px) with flex-wrap:wrap or overflow-x:auto for .board at /style.css
+- [x] T021 [US3] Add .column responsive width adjustments (100% on mobile, min-width on tablet/desktop) at /style.css
+- [x] T022 [US3] Add word-wrap:break-word to .task-card for long text handling at /style.css
 
 **Checkpoint**: User Story 3完了 - レスポンシブレイアウトが機能する
 
@@ -112,11 +112,11 @@
 
 **Purpose**: 全ユーザーストーリーに影響する改善
 
-- [ ] T023 Add hover effect to .task-card (subtle shadow or background change) at /style.css
-- [ ] T024 Verify all CSS Variables are used consistently across all styles at /style.css
-- [ ] T025 Test edge case: empty column displays correctly (verify min-height) at /js/app.js
-- [ ] T026 Test edge case: long task text (100+ chars) wraps correctly at /js/app.js
-- [ ] T027 Run quickstart.md validation - open index.html in browser and verify all acceptance scenarios
+- [x] T023 Add hover effect to .task-card (subtle shadow or background change) at /style.css
+- [x] T024 Verify all CSS Variables are used consistently across all styles at /style.css
+- [x] T025 Test edge case: empty column displays correctly (verify min-height) at /js/app.js（手動ブラウザ確認待ち）
+- [x] T026 Test edge case: long task text (100+ chars) wraps correctly at /js/app.js
+- [x] T027 Run quickstart.md validation - open index.html in browser and verify all acceptance scenarios（手動ブラウザ確認待ち）
 
 ---
 

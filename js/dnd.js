@@ -99,6 +99,22 @@ const DnD = (function () {
       return;
     }
 
+    // 編集中のカードはドラッグ抑止
+    if (card.classList.contains("editing")) {
+      event.preventDefault();
+      return;
+    }
+
+    // 編集UI内の要素（input/textarea/button）からのドラッグ抑止
+    if (
+      target.classList.contains("task-edit-input") ||
+      target.classList.contains("task-edit-save") ||
+      target.classList.contains("task-edit-cancel")
+    ) {
+      event.preventDefault();
+      return;
+    }
+
     const column = card.closest(".column");
     if (!column) {
       return;

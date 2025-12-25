@@ -51,3 +51,10 @@ When the user says: "continue implementing"
 
 ## Specify Workflow (Agent Note)
 - Use the spec-first workflow in `.specify/` when planning features (spec → plan → tasks → implement).
+
+## Active Technologies
+- JavaScript (ES6+) - no transpiler + None (Pure Vanilla JS) (004-ux-refactor)
+- LocalStorage (key: `vanilla-kanban`) (004-ux-refactor)
+
+## Recent Changes
+- 004-ux-refactor: Added JavaScript (ES6+) - no transpiler + None (Pure Vanilla JS)

@@ -1,5 +1,7 @@
 const Store = (function () {
   const STORAGE_KEY = "vanilla-kanban";
+  const TASK_CONTENT_MIN_LENGTH = 1;
+  const TASK_CONTENT_MAX_LENGTH = 200;
   const DEFAULT_COLUMNS = [
     { id: "col_default_todo", title: "To Do", tasks: [] },
     { id: "col_default_doing", title: "Doing", tasks: [] },
@@ -56,14 +58,35 @@ const Store = (function () {
     return prefix + "_" + Date.now() + Math.random().toString(36).slice(2, 9);
   }
 
+  function validateTaskContent(content) {
+    if (typeof content !== "string") {
+      return { valid: false, reason: "内容を入力してください" };
+    }
+
+    const trimmed = content.trim();
+
+    if (trimmed.length < TASK_CONTENT_MIN_LENGTH) {
+      return { valid: false, reason: "内容を入力してください" };
+    }
+
+    if (trimmed.length > TASK_CONTENT_MAX_LENGTH) {
+      return {
+        valid: false,
+        reason: "内容は" + TASK_CONTENT_MAX_LENGTH + "文字以内で入力してください",
+      };
+    }
+
+    return { valid: true, trimmed: trimmed };
+  }
+
   function getColumns() {
     return columns;
   }
 
   function addTask(columnId, content) {
-    const trimmedContent = content.trim();
-    if (!trimmedContent) {
-      return null;
+    const validation = validateTaskContent(content);
+    if (!validation.valid) {
+      return { success: false, reason: validation.reason };
     }
 
     const column = columns.find(function (item) {
@@ -71,17 +94,44 @@ const Store = (function () {
     });
 
     if (!column) {
-      return null;
+      return { success: false, reason: "カラムが見つかりません" };
     }
 
     const task = {
       id: generateId("task"),
-      content: trimmedContent,
+      content: validation.trimmed,
     };
 
     column.tasks.push(task);
     _save();
-    return task;
+    return { success: true, task: task };
+  }
+
+  function updateTask(columnId, taskId, content) {
+    const validation = validateTaskContent(content);
+    if (!validation.valid) {
+      return { success: false, reason: validation.reason };
+    }
+
+    const column = columns.find(function (item) {
+      return item.id === columnId;
+    });
+
+    if (!column) {
+      return { success: false, reason: "カラムが見つかりません" };
+    }
+
+    const task = column.tasks.find(function (item) {
+      return item.id === taskId;
+    });
+
+    if (!task) {
+      return { success: false, reason: "タスクが見つかりません" };
+    }
+
+    task.content = validation.trimmed;
+    _save();
+    return { success: true, task: task };
   }
 
   function deleteTask(columnId, taskId) {
@@ -166,6 +216,7 @@ const Store = (function () {
   return {
     getColumns: getColumns,
     addTask: addTask,
+    updateTask: updateTask,
     deleteTask: deleteTask,
     moveTask: moveTask,
   };

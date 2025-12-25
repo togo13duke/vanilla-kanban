@@ -68,7 +68,7 @@ LocalStorageには以下のJSON形式で保存されます（キー: `vanilla-ka
 | Sprint 1 | 静的UIの構築とデータ構造の定義 | ✅ 完了 |
 | Sprint 2 | 状態管理とCRUD操作の実装 | ✅ 完了 |
 | Sprint 3 | ドラッグ＆ドロップの実装 | ✅ 完了 |
-| Sprint 4 | リファクタリングとUX改善 | 🚧 次回 |
+| Sprint 4 | リファクタリングとUX改善 | ✅ 完了 |
 
 ## ドキュメント
 

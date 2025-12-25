@@ -5,6 +5,19 @@
 - The documents created must be in Japanese!!
 - Only the content of AGENTS.md should be written in English !!
 
+
+### Development Workflow : Feature Development Process
+
+When the user says: "continue implementing"
+
+1) Check the contents of `docs/*.md`
+
+2) Check the contents of `docs/progress.md`
+
+3) Execute `.codex/prompts/speckit.implement.md`
+
+4) Update the progress to `docs/progress.md` and `specs/.../tasks.md`.
+
 ## Project Structure & Module Organization
 - Documentation lives in `docs/`:
   - `docs/product.md` (vision), `docs/tech.md` (stack/constraints), `docs/structure.md` (data flow), `docs/sprint.md` (milestones).

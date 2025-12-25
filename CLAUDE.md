@@ -7,6 +7,18 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - The documents created must be in Japanese!!
 - Only the content of CLAUDE.md should be written in English !!
 
+### Development Workflow : Feature Development Process
+
+When the user says: "continue implementing"
+
+1) Check the contents of `docs/*.md`
+
+2) Check the contents of `docs/progress.md`
+
+3) Execute `.claude/commands/speckit.implement.md`
+
+4) Update the progress to `docs/progress.md` and `specs/.../tasks.md`.
+
 ## Project Overview
 
 **Vanilla Kanban** is a lightweight task management board built entirely with vanilla JavaScript, HTML5, and CSS3—no frameworks, no build tools, no npm. The project serves as a learning exercise to master DOM manipulation, Web APIs, and data structure synchronization without framework abstractions.
@@ -158,3 +170,10 @@ saveToLocalStorage(columns);
 - `docs/tech.md` - Technology stack and constraints (How)
 - `docs/structure.md` - Data schema and logic flow (What)
 - `docs/sprint.md` - Development sprint breakdown
+
+## Active Technologies
+- JavaScript (ES6+)、HTML5、CSS3 + なし（Pure Vanilla - 外部ライブラリ禁止） (001-static-ui-data)
+- LocalStorage（Sprint 2で実装予定、Sprint 1ではダミーデータのみ） (001-static-ui-data)
+
+## Recent Changes
+- 001-static-ui-data: Added JavaScript (ES6+)、HTML5、CSS3 + なし（Pure Vanilla - 外部ライブラリ禁止）

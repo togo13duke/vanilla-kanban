@@ -3,7 +3,19 @@ const View = (function () {
     const card = document.createElement("div");
     card.className = "task-card";
     card.dataset.taskId = task.id;
-    card.textContent = task.content;
+
+    const content = document.createElement("p");
+    content.className = "task-content";
+    content.textContent = task.content;
+
+    const deleteButton = document.createElement("button");
+    deleteButton.type = "button";
+    deleteButton.className = "delete-btn";
+    deleteButton.setAttribute("aria-label", "タスクを削除");
+    deleteButton.textContent = "×";
+
+    card.appendChild(content);
+    card.appendChild(deleteButton);
     return card;
   }
 
@@ -16,6 +28,22 @@ const View = (function () {
     title.className = "column-title";
     title.textContent = column.title;
 
+    const inputRow = document.createElement("div");
+    inputRow.className = "task-input-row";
+
+    const input = document.createElement("input");
+    input.className = "task-input";
+    input.type = "text";
+    input.placeholder = "タスクを追加";
+
+    const addButton = document.createElement("button");
+    addButton.type = "button";
+    addButton.className = "add-btn";
+    addButton.textContent = "追加";
+
+    inputRow.appendChild(input);
+    inputRow.appendChild(addButton);
+
     const tasks = document.createElement("div");
     tasks.className = "column-tasks";
 
@@ -25,6 +53,7 @@ const View = (function () {
     });
 
     columnEl.appendChild(title);
+    columnEl.appendChild(inputRow);
     columnEl.appendChild(tasks);
 
     return columnEl;

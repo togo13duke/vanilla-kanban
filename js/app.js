@@ -1,35 +1,80 @@
 (function () {
-  const dummyData = [
-    {
-      id: "col_1735123456789abc",
-      title: "To Do",
-      tasks: [
-        { id: "task_1735123456789def", content: "要件定義を書く" },
-        { id: "task_1735123456790ghi", content: "画面設計を作成する" },
-      ],
-    },
-    {
-      id: "col_1735123456791jkl",
-      title: "Doing",
-      tasks: [
-        { id: "task_1735123456792mno", content: "HTMLの基本構造を作成" },
-      ],
-    },
-    {
-      id: "col_1735123456793pqr",
-      title: "Done",
-      tasks: [
-        { id: "task_1735123456794stu", content: "プロジェクトの初期設定" },
-        {
-          id: "task_1735123456795vwx",
-          content:
-            "READMEを作成し、ローカルでの利用手順や確認ポイントをまとめた上で、レビュー用の情報を整理する",
-        },
-      ],
-    },
-  ];
+  function renderBoard() {
+    View.renderBoard(Store.getColumns());
+  }
+
+  function handleAddTask(columnElement) {
+    const input = columnElement.querySelector(".task-input");
+    if (!input) {
+      return;
+    }
+
+    const task = Store.addTask(columnElement.dataset.columnId, input.value);
+    if (!task) {
+      return;
+    }
+
+    input.value = "";
+    renderBoard();
+  }
+
+  function handleDeleteTask(columnElement, taskElement) {
+    const columnId = columnElement.dataset.columnId;
+    const taskId = taskElement.dataset.taskId;
+    if (!columnId || !taskId) {
+      return;
+    }
+
+    const deleted = Store.deleteTask(columnId, taskId);
+    if (deleted) {
+      renderBoard();
+    }
+  }
 
   document.addEventListener("DOMContentLoaded", function () {
-    View.renderBoard(dummyData);
+    renderBoard();
+
+    const board = document.getElementById("board");
+    if (!board) {
+      return;
+    }
+
+    board.addEventListener("click", function (event) {
+      const target = event.target;
+      if (!(target instanceof HTMLElement)) {
+        return;
+      }
+
+      if (target.classList.contains("add-btn")) {
+        const columnElement = target.closest(".column");
+        if (columnElement) {
+          handleAddTask(columnElement);
+        }
+        return;
+      }
+
+      if (target.classList.contains("delete-btn")) {
+        const columnElement = target.closest(".column");
+        const taskElement = target.closest(".task-card");
+        if (columnElement && taskElement) {
+          handleDeleteTask(columnElement, taskElement);
+        }
+      }
+    });
+
+    board.addEventListener("keydown", function (event) {
+      const target = event.target;
+      if (
+        target instanceof HTMLElement &&
+        target.classList.contains("task-input") &&
+        event.key === "Enter"
+      ) {
+        const columnElement = target.closest(".column");
+        if (columnElement) {
+          event.preventDefault();
+          handleAddTask(columnElement);
+        }
+      }
+    });
   });
 })();

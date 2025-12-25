@@ -174,6 +174,8 @@ saveToLocalStorage(columns);
 ## Active Technologies
 - JavaScript (ES6+)、HTML5、CSS3 + なし（Pure Vanilla - 外部ライブラリ禁止） (001-static-ui-data)
 - LocalStorage（Sprint 2で実装予定、Sprint 1ではダミーデータのみ） (001-static-ui-data)
+- JavaScript (ES6+) - トランスパイラなし + なし（Pure Vanilla JS） (002-state-crud)
+- LocalStorage（キー: `vanilla-kanban`） (002-state-crud)
 
 ## Recent Changes
 - 001-static-ui-data: Added JavaScript (ES6+)、HTML5、CSS3 + なし（Pure Vanilla - 外部ライブラリ禁止）

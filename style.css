@@ -5,6 +5,8 @@
   --color-text-primary: #172b4d;
   --color-border: #dfe1e6;
   --color-shadow: rgba(9, 30, 66, 0.12);
+  --color-accent: #0052cc;
+  --color-accent-hover: #0747a6;
   --spacing-xs: 4px;
   --spacing-sm: 8px;
   --spacing-md: 16px;
@@ -50,14 +52,69 @@ body {
   min-height: 48px;
 }
 
+.task-input-row {
+  display: flex;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-md);
+}
+
+.task-input {
+  flex: 1;
+  padding: var(--spacing-sm);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  font-size: 14px;
+}
+
+.task-input:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 2px rgba(0, 82, 204, 0.2);
+}
+
+.add-btn {
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: none;
+  border-radius: var(--border-radius);
+  background-color: var(--color-accent);
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.add-btn:hover {
+  background-color: var(--color-accent-hover);
+}
+
 .task-card {
   background-color: var(--color-bg-card);
+  display: flex;
+  gap: var(--spacing-sm);
+  align-items: flex-start;
   padding: var(--spacing-sm) var(--spacing-md);
   margin-bottom: var(--spacing-sm);
   border-radius: var(--border-radius);
   box-shadow: 0 1px 3px var(--color-shadow);
   overflow-wrap: break-word;
   word-break: break-word;
+}
+
+.task-content {
+  margin: 0;
+  flex: 1;
+}
+
+.delete-btn {
+  border: none;
+  background: transparent;
+  color: #6b778c;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.delete-btn:hover {
+  color: var(--color-text-primary);
 }
 
 .task-card:last-child {
